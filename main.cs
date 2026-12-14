@@ -1,4 +1,3 @@
-
 using System;
 using System.Threading;
 using System.Windows.Forms;
@@ -62,10 +61,16 @@ class menuStuff
     {
         if (opt.Count == 0) { throw new Exception("This shit is fucking empty"); }
         int selected = 0;
+        int increment = 0;
         if (preselected != null)
         {
             selected = preselected.Value;
         }
+        // create incremental array scan
+
+
+       
+
         while (true)
         {
             reloadMenu(opt, title, selected, highlighted);
@@ -328,7 +333,7 @@ Seperate each by nextlines. if I wish to include parameters such as a time limit
 (For example a question true or false -> [""Is the sky blue?""] : {""Yes""}, {""No""}, {""""}, {""""} -[20] 
 although this isn't needed [maybe as a special challenge question]) 
 At the end of the questions add ""DONE"" to indicate to the parser that it is EOF
-{} around each answer like {Answer1}, {Answer2}, {Answer3}, {Answer4}|");
+{} around each answer like {Answer1}, {Answer2}, {Answer3}, {Answer4} (subscripts are not allowed)|");
         Console.WriteLine("\n\nCopy this text starting | to | and paste it into the language model, from then you want to ask it to create how many questions and your preferences" +
             "\nAlso the fucking clacker will sometimes output the questions without the {} around the answers, tell it to it and make sure it does" +
             "\nFrom then on it will text out code which then you will copy and paste into here\nPress enter and it will complete\n\n");
