@@ -1,3 +1,4 @@
+
 using System;
 using System.Threading;
 using System.Windows.Forms;
@@ -484,7 +485,19 @@ At the end of the questions add ""DONE"" to indicate to the parser that it is EO
                 question.correct = correct;
                 question.name = questionName;
                 question.limit = 20;
-                if (limitS != null) question.limit = int.Parse(limitS);
+                if (limitS != null)
+                {
+                    try
+                    {
+                        question.limit = int.Parse(limitS);
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.BackgroundColor = ConsoleColor.Red;
+                        Console.WriteLine($"Error on limit : {ex} -> limit = {limitS}\nCheck for switching gear");
+                    }
+                }
+                ;
                 questions.Add(question);
                 questionsAdded++;
             }
